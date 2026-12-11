@@ -2,10 +2,10 @@
 import streamlit as st
 from theme import apply_theme
 from ui_shared import SKILLS
-from pages.dashboard import render_dashboard
-from pages.student import render_profile, render_assessment
-from pages.jobs import render_opportunities, render_tracker
-from pages.analytics import render_analytics, render_roadmap
+from views.dashboard import render_dashboard
+from views.student import render_profile, render_assessment
+from views.jobs import render_opportunities, render_tracker
+from views.analytics import render_analytics, render_roadmap
 
 st.set_page_config(page_title="CareerPulse AI", page_icon="🎯", layout="wide", initial_sidebar_state="expanded")
 apply_theme()
