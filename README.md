@@ -14,6 +14,7 @@ streamlit run app.py
 ## Features
 
 - Career dashboard with KPIs and interactive charts
+- Career Blueprint Builder: guided student inputs generate a career-readiness report, target-role comparison, skill gaps, resume headline and summary draft, portfolio project ideas, weekly action plan, application checklist, and Markdown / JSON exports
 - Student profile and proficiency sliders
 - Transparent Python skill-readiness and job matching logic
 - Searchable, filterable sample opportunities
@@ -23,6 +24,6 @@ streamlit run app.py
 
 ## Important data note
 
-The opportunity and salary data are illustrative sample data, not live vacancies. This academic starter stores profile, assessment and application state in the active Streamlit session. It does not provide production authentication or durable multi-user storage. Do not enter sensitive personal information.
+The opportunity and salary data are illustrative sample data, not live vacancies. Role matching is a transparent skill-coverage calculation, not an AI hiring prediction. This academic starter stores profile, assessment and application state in the active Streamlit session. It does not provide production authentication or durable multi-user storage. Do not enter sensitive personal information.
 
-See `docs/PROJECT_REPORT.md` for the report draft and viva preparation checklist.
+See docs/PROJECT_REPORT.md for the report draft and viva preparation checklist.
