@@ -1,10 +1,8 @@
 # CareerPulse AI
 
-Student Career Intelligence & Placement Readiness Platform — an individual MCA Python Programming (MCA 411-2) ESE-II project built with Python and Streamlit.
+**Student Career Intelligence & Placement Readiness Platform** — an individual MCA Python Programming (MCA 411-2) ESE-II project built with Python and Streamlit.
 
-The platform provides a career dashboard, student skill assessment, opportunity matching, application tracking, placement analytics, a career roadmap, and PDF/CSV exports.
-
-## Run locally
+## Run locally (Windows PowerShell)
 
 ```powershell
 py -3.11 -m venv .venv
@@ -13,10 +11,18 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Technology
-Python 3.11+, Streamlit, Pandas, Plotly, NumPy, SQLite/session-state demo data and ReportLab.
+## Features
 
-## Data note
-Sample opportunities and salary ranges are illustrative and not live vacancies. The starter uses session-scoped demo data; persistent multi-user accounts and production database storage are future deployment hardening tasks.
+- Career dashboard with KPIs and interactive charts
+- Student profile and proficiency sliders
+- Transparent Python skill-readiness and job matching logic
+- Searchable, filterable sample opportunities
+- Application tracker with CSV export
+- Placement analytics and career roadmap
+- Consistent CareerPulse theme: Manrope / Inter / DM Mono, warm ivory, navy, violet and teal
 
-See `docs/PROJECT_REPORT.md` for the academic report draft.
+## Important data note
+
+The opportunity and salary data are illustrative sample data, not live vacancies. This academic starter stores profile, assessment and application state in the active Streamlit session. It does not provide production authentication or durable multi-user storage. Do not enter sensitive personal information.
+
+See `docs/PROJECT_REPORT.md` for the report draft and viva preparation checklist.
