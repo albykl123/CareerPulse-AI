@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "CareerPulse_AI.zip"
+      - "CareerPulse_AI.part*.b64"
 
 permissions:
   contents: write
@@ -18,16 +18,26 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Expand project source files
+      - name: Reconstruct and expand project source
         run: |
           python - <<'PY'
+          import base64
           from pathlib import Path, PurePosixPath
           from zipfile import ZipFile
 
-          archive = Path("CareerPulse_AI.zip")
-          prefix = PurePosixPath("CareerPulse_AI")
+          parts = sorted(Path(".").glob("CareerPulse_AI.part*.b64"))
+          if len(parts) != 5:
+              raise RuntimeError(f"Expected 5 archive parts, found {len(parts)}")
 
+          encoded = "".join(part.read_text(encoding="ascii").strip() for part in parts)
+          archive = Path("CareerPulse_AI.zip")
+          archive.write_bytes(base64.b64decode(encoded, validate=True))
+
+          prefix = PurePosixPath("CareerPulse_AI")
           with ZipFile(archive) as zipped:
+              bad_member = zipped.testzip()
+              if bad_member:
+                  raise RuntimeError(f"Corrupt ZIP member: {bad_member}")
               for member in zipped.infolist():
                   path = PurePosixPath(member.filename)
                   if member.is_dir() or not path.parts or path.parts[0] != prefix.name:
@@ -39,7 +49,10 @@ jobs:
                   target.parent.mkdir(parents=True, exist_ok=True)
                   target.write_bytes(zipped.read(member))
 
-          print("CareerPulse AI source files expanded.")
+          archive.unlink()
+          for part in parts:
+              part.unlink()
+          print("CareerPulse AI source files reconstructed and expanded.")
           PY
 
       - name: Commit the expanded project
