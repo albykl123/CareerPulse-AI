@@ -1,0 +1,55 @@
+name: Expand CareerPulse AI project archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "CareerPulse_AI.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  expand-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Expand project source files
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+
+          archive = Path("CareerPulse_AI.zip")
+          prefix = PurePosixPath("CareerPulse_AI")
+
+          with ZipFile(archive) as zipped:
+              for member in zipped.infolist():
+                  path = PurePosixPath(member.filename)
+                  if member.is_dir() or not path.parts or path.parts[0] != prefix.name:
+                      continue
+                  relative = path.relative_to(prefix)
+                  if not relative.parts or ".." in relative.parts:
+                      raise ValueError(f"Unsafe archive path: {member.filename}")
+                  target = Path(*relative.parts)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(zipped.read(member))
+
+          print("CareerPulse AI source files expanded.")
+          PY
+
+      - name: Commit the expanded project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add complete CareerPulse AI Python project"
+            git push
+          else
+            echo "No source changes to commit."
+          fi
